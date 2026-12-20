@@ -143,9 +143,25 @@
       });
   }
 
+  // The tiny face detector can miss a face at one input size and find it at another,
+  // so try a few sizes before deciding there is no face in the photo.
+  var DETECT_ATTEMPTS = [
+    { inputSize: 512, scoreThreshold: 0.35 },
+    { inputSize: 320, scoreThreshold: 0.25 },
+    { inputSize: 608, scoreThreshold: 0.25 }
+  ];
+
   function detectFaces(img) {
-    var opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 608, scoreThreshold: 0.3 });
-    return faceapi.detectAllFaces(img, opts).withFaceLandmarks().withFaceDescriptors();
+    var index = 0;
+    function attempt() {
+      if (index >= DETECT_ATTEMPTS.length) return Promise.resolve([]);
+      var opts = new faceapi.TinyFaceDetectorOptions(DETECT_ATTEMPTS[index++]);
+      return Promise.resolve(faceapi.detectAllFaces(img, opts).withFaceLandmarks().withFaceDescriptors())
+        .then(function (results) {
+          return results.length ? results : attempt();
+        });
+    }
+    return attempt();
   }
 
   function matchPerson(descriptor) {
@@ -209,7 +225,10 @@
     var tokens = text.split(' ');
     for (var i = 0; i < tokens.length; i++) {
       var t = tokens[i];
-      if (/^[A-Z0-9]{5,11}$/.test(t) && /[A-Z]/.test(t) && /[0-9]/.test(t)) return t;
+      if (!/^[A-Z0-9]{6,10}$/.test(t)) continue;
+      var digits = (t.match(/[0-9]/g) || []).length;
+      var letters = (t.match(/[A-Z]/g) || []).length;
+      if (digits >= 2 && letters >= 2) return t;
     }
     return '';
   }
