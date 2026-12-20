@@ -131,7 +131,10 @@
       .then(function () {
         state.ready = true;
         var el = $('#modelState');
-        if (el) el.className = 'model-state ready';
+        if (el) {
+          el.className = 'model-state ready';
+          el.textContent = '';
+        }
       })
       .catch(function (err) {
         console.error(err);
@@ -141,7 +144,7 @@
   }
 
   function detectFaces(img) {
-    var opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 512, scoreThreshold: 0.4 });
+    var opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 608, scoreThreshold: 0.3 });
     return faceapi.detectAllFaces(img, opts).withFaceLandmarks().withFaceDescriptors();
   }
 
