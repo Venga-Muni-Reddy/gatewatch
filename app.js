@@ -244,7 +244,7 @@
     fileToImage(file)
       .then(function (image) {
         img = image;
-        return detectFaces(img).catch(function (err) {
+        return Promise.resolve(detectFaces(img)).catch(function (err) {
           console.warn('face detection failed', err);
           return [];
         });
