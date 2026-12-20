@@ -500,8 +500,12 @@
       return Promise.resolve(false);
     }
     setStatus('#personStatus', 'Reading the face…', 'busy');
+    var img;
     return fileToImage(file, 1000)
-      .then(function (img) { return detectFaces(img); })
+      .then(function (image) {
+        img = image;
+        return detectFaces(img);
+      })
       .then(function (detections) {
         if (!detections.length) throw new Error('No face found in that photo. Use a clear, front-facing photo.');
         var best = detections.reduce(function (a, b) {
