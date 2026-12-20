@@ -116,9 +116,9 @@
   }
 
   function scoreFromDistance(d) {
-    // 0.20 distance -> 100%, 0.55 distance -> 0%
-    var pct = Math.round(((0.55 - d) / 0.35) * 100);
-    return Math.max(0, Math.min(100, pct));
+    // A match only gets logged under 0.5 distance, so map that range to 99..60%
+    var pct = Math.round(100 - (d - 0.15) * (40 / 0.35));
+    return Math.max(55, Math.min(99, pct));
   }
 
   /* ---------------- models ---------------- */
