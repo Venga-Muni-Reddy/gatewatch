@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GateWatch — Automated Gate Log</title>
+<meta name="description" content="Upload a gate photo: GateWatch recognises the person, reads the vehicle number plate and logs the entry with the date and time." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ccircle cx='16' cy='13' r='5' fill='white'/%3E%3Cpath d='M7 27c1.6-5 5-7.5 9-7.5s7.4 2.5 9 7.5' fill='white'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22"><rect width="32" height="32" rx="8" fill="#0f766e"/><circle cx="16" cy="13" r="5" fill="#fff"/><path d="M7 27c1.6-5 5-7.5 9-7.5s7.4 2.5 9 7.5" fill="#fff"/></svg>
+        </span>
+        <span class="brand-name">GateWatch</span>
+        <span id="modelState" class="model-state">loading models…</span>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab is-active" data-view="gate" role="tab">Gate</button>
+        <button class="tab" data-view="people" role="tab">People</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- GATE -->
+    <section id="view-gate" class="view is-active">
+      <div class="card upload-card">
+        <label id="drop" class="drop" for="gateFile">
+          <input id="gateFile" type="file" accept="image/*" hidden />
+          <span class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>
+          </span>
+          <span class="drop-title">Upload gate photo</span>
+          <span class="drop-sub">Tap to choose a photo of the person or vehicle</span>
+        </label>
+        <div id="gateStatus" class="status hidden" role="status"></div>
+      </div>
+
+      <div id="result" class="card result hidden"></div>
+
+      <div class="card log-card">
+        <div class="log-head">
+          <h2>Entry log</h2>
+          <div class="log-actions">
+            <input id="search" class="search" type="search" placeholder="Search name or plate" aria-label="Search the log" />
+            <button id="exportBtn" class="btn ghost" type="button">Export CSV</button>
+            <button id="clearBtn" class="btn ghost danger" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="logTable" class="log-table">
+            <thead>
+              <tr><th class="c-photo">Photo</th><th>Name</th><th>Plate</th><th>Date &amp; time</th><th class="c-del"></th></tr>
+            </thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+        <p id="logEmpty" class="empty">No entries yet. Upload a gate photo to start the log.</p>
+      </div>
+    </section>
+
+    <!-- PEOPLE -->
+    <section id="view-people" class="view">
+      <div class="card">
+        <h2>Register a person</h2>
+        <p class="hint">Add a name and one clear front-facing photo. The gate recognises this face later.</p>
+        <form id="personForm" class="person-form" autocomplete="off">
+          <input id="personName" class="text-input" type="text" placeholder="Name" required maxlength="60" />
+          <label class="file-pick" for="personFile">
+            <input id="personFile" type="file" accept="image/*" hidden />
+            <span id="personFileLabel">Choose photo</span>
+          </label>
+          <button class="btn primary" type="submit">Register</button>
+        </form>
+        <div id="personStatus" class="status hidden" role="status"></div>
+      </div>
+
+      <div class="card">
+        <h2>Registered people <span id="peopleCount" class="count"></span></h2>
+        <div id="peopleList" class="people"></div>
+        <p id="peopleEmpty" class="empty">No one registered yet. Add a person so the gate can recognise them.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Photos and logs stay in this browser. No server stores them.</footer>
+
+  <script src="vendor/face-api.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
