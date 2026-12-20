@@ -173,4 +173,12 @@ h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; letter-spacing: -.01em
   .result { align-items: flex-start; }
   .result-face { width: 64px; height: 64px; }
   .result-name { font-size: 18px; }
+  .card { padding: 14px; }
+  .log-table th, .log-table td { padding: 6px 4px; }
+  .log-table th { font-size: 10px; letter-spacing: .02em; }
+  .thumb { width: 34px; height: 34px; border-radius: 8px; }
+  .plate-input { width: 92px; padding: 5px 4px; font-size: 12px; }
+  .time-cell { white-space: normal; font-size: 12px; max-width: 82px; }
+  .cell-name { font-size: 13px; }
+  .icon-btn { padding: 4px; }
 }
